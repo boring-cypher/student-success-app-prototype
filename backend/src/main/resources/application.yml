@@ -1,0 +1,43 @@
+# SITizen API configuration.
+# Database credentials come from backend/.env (git-ignored). Copy .env.example to .env and fill it in.
+spring:
+  application:
+    name: sitizen-api
+  config:
+    import: optional:file:.env[.properties]
+  datasource:
+    url: ${DB_URL}
+    username: ${DB_USERNAME}
+    password: ${DB_PASSWORD}
+    hikari:
+      maximum-pool-size: 5
+      # Set the schema on every connection: currentSchema in DB_URL alone did not take effect on Neon.
+      schema: sitizen
+      # Neon can pause an idle database; the first connection may take a few seconds to wake it.
+      connection-timeout: 30000
+  flyway:
+    # Everything lives in its own schema, so it never collides with other tables in the Neon database.
+    schemas: sitizen
+    default-schema: sitizen
+    # Lets POST /api/demo/reset rebuild the sample data. Only the sitizen schema is touched.
+    clean-disabled: false
+  mvc:
+    problemdetails:
+      enabled: true
+  jackson:
+    default-property-inclusion: non_null
+
+server:
+  port: 8080
+
+app:
+  demo:
+    # The one sample student. Replace with the signed-in user once SIT SSO is connected.
+    student-id: "2401234"
+    # The demo runs on a fixed clock so every screen always shows the same state.
+    now: "2027-02-18T11:42"
+    trimester-name: "Trimester 2, AY2026/27"
+    trimester-week: 6
+    trimester-weeks: 13
+    # Set to false to switch off POST /api/demo/reset.
+    allow-reset: true

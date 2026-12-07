@@ -1,0 +1,13 @@
+# Secrets: never commit the Neon credentials
+.env
+backend/.env
+
+# Build output
+backend/target/
+frontend/node_modules/
+frontend/dist/
+
+# Editors
+.idea/
+.vscode/
+*.iml
